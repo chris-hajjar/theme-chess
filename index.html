@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Pirata+One&family=Playfair+Display:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Main Menu Screen -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-container">
+      <h1 class="menu-title">Chess</h1>
+
+      <div class="theme-selector">
+        <button class="theme-btn active" data-theme="classic">Classic</button>
+        <button class="theme-btn" data-theme="pirate">Pirate</button>
+        <button class="theme-btn" data-theme="pixel">Pixel</button>
+        <button class="theme-btn" data-theme="medieval">Medieval</button>
+        <button class="theme-btn" data-theme="marble">Marble</button>
+      </div>
+
+      <div class="color-selector">
+        <span class="color-label">Play as</span>
+        <div class="color-options">
+          <button class="color-btn active" data-color="w">&#9812; White</button>
+          <button class="color-btn" data-color="b">&#9818; Black</button>
+        </div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-vs-bot" class="menu-btn">Play vs Bot</button>
+        <button id="btn-vs-human" class="menu-btn">Play vs Human</button>
+      </div>
+
+      <div id="bot-options" class="bot-options hidden">
+        <div class="elo-slider-container">
+          <label for="elo-slider">Bot Strength</label>
+          <input type="range" id="elo-slider" min="400" max="2800" step="100" value="1200">
+          <span id="elo-value">1200 ELO</span>
+        </div>
+        <button id="btn-start-bot" class="menu-btn primary">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <div class="game-layout">
+
+      <!-- Left sidebar: captured pieces (black's captures) -->
+      <div class="sidebar sidebar-left">
+        <div class="captured-pieces" id="captured-white">
+          <h3>Captured</h3>
+          <div class="captured-list" id="captured-white-list"></div>
+        </div>
+      </div>
+
+      <!-- Center: board + controls -->
+      <div class="board-area">
+        <div class="game-status-bar">
+          <span id="turn-indicator">White to move</span>
+          <span id="engine-status" class="hidden">Bot thinking...</span>
+        </div>
+        <div id="board" class="board"></div>
+        <div class="game-controls">
+          <button id="btn-pause" class="control-btn">Pause</button>
+        </div>
+      </div>
+
+      <!-- Right sidebar: move history + captured -->
+      <div class="sidebar sidebar-right">
+        <div class="captured-pieces" id="captured-black">
+          <h3>Captured</h3>
+          <div class="captured-list" id="captured-black-list"></div>
+        </div>
+        <div class="move-history">
+          <h3>Moves</h3>
+          <div id="move-list" class="move-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Game Paused</h2>
+      <button id="btn-resume" class="menu-btn">Resume</button>
+      <button id="btn-quit-to-menu" class="menu-btn">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Promotion Overlay -->
+  <div id="promotion-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Promote Pawn</h2>
+      <div id="promotion-choices" class="promotion-choices"></div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameover-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2 id="gameover-title">Game Over</h2>
+      <p id="gameover-message"></p>
+      <button id="btn-new-game" class="menu-btn">New Game</button>
+      <button id="btn-gameover-menu" class="menu-btn">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="overlay hidden">
+    <div class="overlay-content">
+      <h2>Loading Engine...</h2>
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
